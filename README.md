@@ -1,0 +1,151 @@
+# balancingdold-lab
+
+Đồng dư Dold địa phương (local Dold congruences) của dãy balancing
+`B_n` và Lucas-balancing `C_n`, mô phỏng exact ở quy mô nhỏ: census
+phần `p`-phần của hai dãy tại mọi nguyên tố `p <= 2000`, phân loại
+Dold/realizable theo lớp đồng dư mod 8, hệ số nhân sửa chữa
+(repair multiplier), rank of apparition, định giá LTE và mật độ
+thực nghiệm tới `p <= 100000`.
+
+**English summary.** Exact integer-arithmetic laboratory for the local
+Dold congruences of the balancing numbers `B_n` (`0,1,6,35,204,...`)
+and Lucas-balancing numbers `C_n` (`1,3,17,99,577,...`), both obeying
+`x_{n+1} = 6x_n - x_{n-1}`, with `(3+2√2)^n = C_n + 2B_n√2` and
+`C_n^2 - 8B_n^2 = 1`. For a prime `p`, the local part of a sequence
+`a` is `[a]_p = (p^{v_p(a_n)})`; `a` is Dold at `p` when `[a]_p`
+satisfies `L_n = Σ_{d|n} μ(n/d) b_d ≡ 0 (mod n)` for all `n`, and
+realizable at `p` when also `L_n >= 0`. Census over all 303 primes
+`p <= 2000` and `n <= 4000`: `B` is Dold iff realizable iff `p = 3` or
+`p ≡ ±1 (mod 8)` (147 primes; the sign condition never fails for
+`B`); `C` is Dold iff `p ≠ 3 (mod 8)` or `p = 3` (227 primes), and
+realizable at 177 primes — classes `5, 7 (mod 8)` trivially because
+`p` never divides `C_n` there so `[C]_p` is the constant `1`
+sequence, plus class `1 (mod 8)` exactly when `v2(ord(3+2√2 mod p)) < 2`,
+equivalently `p` divides no `C_n`; otherwise the first sign witness
+is `n = 2w_p`, `L_n = 1 - p`, where `w_p` is the least index with
+`p | C_n`. Repair multipliers from the census:
+`Fail([B]_p) = 1` at good primes, `2` at `p = 2`, `z_p` for
+`p ≡ 5 (mod 8)`, `z_p/2` for `p ≡ 3 (mod 8)` (`z_p` = least index
+with `p | B_n`); `Fail([C]_p) = w_p` for `p ≡ 3 (mod 8)`, else `1`.
+Empirical densities from these rules at `p <= 100000`:
+`0.498749`, `0.748957`, `0.582256` against `1/2`, `3/4`, `7/12`.
+Pure standard library; 25 unit tests; benchmark of 10 tables in
+about 10 seconds.
+
+## Nguồn và phạm vi
+
+- Bài báo: Utkal Keshari Dutta, Subhasis panda, *The Local Dold
+  congruences for balancing and Lucas-balancing sequences*,
+  arXiv:2612.41151 (nộp 24/12/2026),
+  https://arxiv.org/abs/2612.41151
+- Chỉ đọc abstract của bài báo trên. Abstract khẳng định: dãy
+  balancing là Dold và realizable đúng tại nguyên tố `3` và các
+  nguyên tố `≡ ±1 (mod 8)` (mật độ tự nhiên `1/2`); với
+  Lucas-balancing, tập nguyên tố Dold có mật độ `3/4`, tập
+  realizable có mật độ `7/12`; và hệ số nhân dương nhỏ nhất làm
+  từng phần địa phương thành Dold được xác định. Lab này **không**
+  tái lập chứng minh, phân loại mật độ hay công thức hệ số nhân
+  gốc; nó kiểm chứng các khẳng định đó bằng census exact hữu hạn
+  và tự suy ra dạng đóng của hệ số nhân từ dữ liệu census.
+- Định nghĩa phần địa phương `[a]_p = (p^{v_p(a_n)})`, Dold tại
+  `p`, realizable tại `p` và hệ số nhân sửa chữa
+  `Fail(b) = lcm` các mẫu số của `L_n/n` là định nghĩa chuẩn trong
+  văn liệu local realizability (đối chiếu qua bản tóm tắt tìm kiếm
+  của bài *The local Dold congruence for Fibonacci and Lucas
+  sequences*), không lấy từ toàn văn bài báo trên.
+- Census hữu hạn (`n <= 4000`) không phải chứng minh cho mọi `n`;
+  các quy tắc phân loại dưới đây là quy tắc khớp census và khớp
+  mật độ abstract nêu, ghi rõ là quan sát thực nghiệm.
+
+## Phát hiện chính (census exact, `p <= 2000`, `n <= 4000`)
+
+- **Balancing:** Dold ⟺ realizable ⟺ `p = 3` hoặc `p ≡ ±1 (mod 8)`
+  — đúng 147/303 nguyên tố, không ngoại lệ; điều kiện dấu
+  `L_n >= 0` không hỏng tại nguyên tố nào trong census, nên hai
+  tính chất trùng nhau hoàn toàn ở quy mô này. Chứng cứ hỏng đầu
+  tiên: `p=2` tại `n=2, L=1`; `p=5` tại `n=3, L=4`; `p=11` tại
+  `n=6, L=10`; `p=37` tại `n=19, L=36`.
+- **Lucas-balancing Dold:** đúng mọi nguyên tố trừ `p ≡ 3 (mod 8)`,
+  `p > 3` — 227/303. Chứng cứ hỏng lớp 3 thường ở `n = w_p`,
+  `L_n = p - 1` không chia hết cho `w_p` (ví dụ `p=43, n=11, L=42`).
+- **Lucas-balancing realizable:** 177/303. Lớp `5, 7 (mod 8)`:
+  `p` không bao giờ chia hết `C_n` (nếu `C_n ≡ 0` thì từ
+  `C_n^2 - 8B_n^2 = 1` suy ra `(-2/p) = 1`, chỉ đúng ở lớp
+  `1, 3 (mod 8)`), nên `[C]_p` là dãy hằng `1`, `L_1 = 1`,
+  `L_n = 0` với `n >= 2` — realizable tầm thường. Lớp `1 (mod 8)`:
+  realizable đúng khi `v2(ord(3+2√2 mod p)) < 2`, tương đương `p`
+  không chia hết `C_n` nào (19/68 nguyên tố trong census); ngược
+  lại chứng cứ dấu đầu tiên luôn là `n = 2w_p` với `L_n = 1 - p`
+  (ví dụ `p=17, w=2, n=4, L=-16`; `p=337, w=7, n=14, L=-336`).
+  Lớp `3 (mod 8)` và `p = 3` hỏng dấu (p=3 tại `n=2, L=-2`).
+- **Hệ số nhân sửa chữa:** `Fail([B]_p) = 1` tại nguyên tố tốt,
+  `2` tại `p = 2`, `z_p` khi `p ≡ 5 (mod 8)`, `z_p/2` khi
+  `p ≡ 3 (mod 8)` (kể cả `p = 3`: `z_3 = 2` cho `1`);
+  `Fail([C]_p) = w_p` khi `p ≡ 3 (mod 8)`, còn lại `1`. Khớp toàn
+  bộ 303 nguyên tố cho cả hai dãy. Ví dụ `Fail([B]_37) = 19`,
+  `Fail([B]_13) = 7`, `Fail([C]_43) = 11`.
+- **Rank of apparition:** `z_p | p-1` ở lớp `1, 7 (mod 8)`,
+  `z_p | p+1` ở lớp `3, 5 (mod 8)`; `z_p` chẵn ở lớp 3, lẻ ở
+  lớp 5 và 7, hỗn hợp ở lớp 1 (49 chẵn / 19 lẻ — đúng bằng số
+  nguyên tố lớp 1 mà `w_p` tồn tại / không tồn tại). `w_p` tồn tại
+  mọi nguyên tố lớp 3, không bao giờ ở lớp 5, 7.
+- **Định giá LTE:** `v_p(B_{z_p m}) = v_p(B_{z_p}) + v_p(m)` và
+  `v_p(C_{w_p(2m+1)}) = v_p(C_{w_p}) + v_p(2m+1)` không vi phạm
+  nào trong 2235 + 450 ca kiểm. Nguyên tố ngoại lệ
+  `v_p(B_{z_p}) > 1` tại `p <= 2000` chỉ có `p = 13` (`z=7`,
+  `v=2`) và `p = 31` (`z=15`, `v=2`); `v_p(C_{w_p}) > 1` không có
+  ca nào. Ngoại lệ `p = 13` làm chứng cứ Dold đầu tiên của `B`
+  lùi từ `n = 7` (ở đó `L_7 = 168` chia hết cho 7 nhờ `b_7 = 169`)
+  tới `n = 91, L = 2028`.
+- **Mật độ thực nghiệm** theo quy tắc đã suy ra, `p <= 100000`
+  (9592 nguyên tố): B Dold=realizable `4784/9592 = 0,498749`
+  (abstract: `1/2`); C Dold `7184/9592 = 0,748957` (abstract:
+  `3/4`); C realizable `5585/9592 = 0,582256` (abstract: `7/12 =
+  0,583333`); riêng lớp `1 (mod 8)`, tỉ lệ C realizable là
+  `786/2384 = 0,329698`, gần `1/3` — khớp phép đếm
+  `3/4 - (1/4)(2/3) = 7/12`.
+- **Toàn cục khác địa phương:** dãy `C` tự nó thỏa Dold toàn cục
+  tại mọi `n <= 500` (`L_n` chia hết cho `n`, `L_n >= 3`), trong
+  khi `B` hỏng tại 298/500 giá trị `n <= 500`. Tính địa phương là
+  nơi phân loại mod 8 xuất hiện.
+- **Ablation** (`p <= 200`, `n <= 1500`, 46 nguyên tố): Pell
+  `P_n` có cùng tập tốt như `B` trừ `p = 3` (20/46, vì
+  `2B_n = P_{2n}`); nửa-companion Pell chỉ tốt ở `p = 2` và lớp
+  `5 (mod 8)` cộng `p = 17` (15/46); Fibonacci 20/46 rải cả bốn
+  lớp; Lucas Dold 33/46 nhưng realizable 17/46; Mersenne
+  `2^n - 1` tốt mọi nguyên tố (46/46); `a_n = n` và dãy dịch
+  `B_{n+1}` hỏng mọi nguyên tố (0/46) — chỉ số bắt đầu chịu lực;
+  `2B_n` thêm được `p = 2` (22/46); `C_n + 1` Dold mọi nguyên tố
+  nhưng realizable chỉ 13/46.
+
+## Cấu trúc
+
+- `balancingdold/core.py` — dãy exact, sàng Möbius/nguyên tố, phần
+  `p`-phần, `L_n`, census địa phương, rank of apparition, cấp của
+  `eps = 3 + 2√2` trong `(Z[√2]/p)^×`, quy tắc phân loại và hệ số
+  nhân suy ra từ census, dãy ablation.
+- `tests/test_balancingdold.py` — 25 test unittest (census đầy đủ
+  `p <= 2000` nằm trong test).
+- `benchmarks/bench.py` — 10 bảng census/kiểm chứng, khoảng 10 giây.
+
+## Chạy
+
+```bash
+python3 -m unittest discover -s tests
+python3 -m benchmarks.bench
+```
+
+Thư viện chuẩn thuần, không phụ thuộc ngoài.
+
+## Việc tiếp theo (v0.2)
+
+- Đọc toàn văn đối chiếu chứng minh phân loại, mật độ `7/12` và
+  công thức hệ số nhân gốc; kiểm chứng quy tắc `v2(ord eps) < 2`
+  có phải dạng tương đương của điều kiện gốc ở lớp `1 (mod 8)`.
+- Chứng minh máy cho cơ chế dấu: `L_{2w_p} = 1 - p` và tính không
+  âm của `L_n` cho `[B]_p` mọi `p` (census chưa thấy ca hỏng).
+- Census `p` lớn hơn bằng rank/LTE thay vì số nguyên exact khổng
+  lồ; săn nguyên tố ngoại lệ `v_p(B_{z_p}) > 1` tiếp theo sau
+  13 và 31.
+- Mở rộng ablation: dãy Lucas `U_n(P,Q)`/`V_n(P,Q)` tổng quát,
+  phân loại theo `(D/p)` với `D = P^2 - 4Q`.
